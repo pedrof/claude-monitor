@@ -1,0 +1,62 @@
+# Claude Monitor Configuration
+# Copy this to /etc/claude-monitor/config.yaml and customize
+
+# Primary service to use when within limits
+primary_service: anthropic  # or 'bedrock'
+
+# Check interval in seconds
+check_interval: 60
+
+# Token usage thresholds (percentage)
+thresholds:
+  # Switch to backup service when reaching this percentage
+  switch_threshold: 90
+  # Switch back to primary when usage drops below this
+  restore_threshold: 50
+
+# Anthropic API configuration
+anthropic:
+  api_key: "YOUR_ANTHROPIC_API_KEY"
+  # API base URL (usually don't need to change)
+  api_base: "https://api.anthropic.com"
+
+# AWS Bedrock configuration
+bedrock:
+  aws_access_key_id: "YOUR_AWS_ACCESS_KEY"
+  aws_secret_access_key: "YOUR_AWS_SECRET_KEY"
+  aws_region: "us-east-1"
+  # Model to use on Bedrock
+  model: "anthropic.claude-3-5-sonnet-20241022-v2:0"
+
+# Claude Code configuration file path
+claude_code_config: "~/.claude/settings.json"
+
+# Logging configuration
+logging:
+  log_file: "/var/log/claude-monitor.log"
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+
+# Notifications
+notifications:
+  # Enable desktop notifications
+  desktop: true
+  # Enable email notifications (optional)
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    smtp_user: "your-email@gmail.com"
+    smtp_password: "your-app-password"
+    from_addr: "your-email@gmail.com"
+    to_addr: "your-email@gmail.com"
+
+# Behavior settings
+behavior:
+  # Automatically switch back to primary service when limits reset
+  auto_restore: true
+  # Verify new configuration works before committing switch
+  verify_switch: true
+  # Number of retries for API calls
+  max_retries: 3
+  # Retry backoff multiplier (seconds)
+  retry_backoff: 2

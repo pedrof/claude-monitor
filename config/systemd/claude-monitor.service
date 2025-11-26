@@ -1,0 +1,35 @@
+[Unit]
+Description=Claude API Monitor - Automatic provider switching
+After=network.target
+Documentation=https://github.com/your-org/claude-monitor
+
+[Service]
+Type=simple
+User=root
+Group=root
+Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# Main process
+ExecStart=/usr/local/bin/claude-monitor -c /etc/claude-monitor/config.yaml start --foreground
+
+# Restart behavior
+Restart=on-failure
+RestartSec=10s
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/claude-monitor.log /var/run
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=claude-monitor
+
+# Resource limits
+LimitNOFILE=1024
+
+[Install]
+WantedBy=multi-user.target
